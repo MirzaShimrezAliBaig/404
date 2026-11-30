@@ -1,0 +1,20 @@
+{
+  "name": "the-night-registry",
+  "version": "1.0.0",
+  "description": "The Night Registry — Department of Misplaced Addresses. A creative 404 experience.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test.js",
+    "generate:audio": "node generate-audio.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "helmet": "^8.0.0",
+    "express-rate-limit": "^7.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

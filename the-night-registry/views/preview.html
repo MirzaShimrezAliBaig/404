@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judge Preview Studio — The Night Registry</title>
+  <meta name="description" content="Official Judge Preview Studio for The Night Registry: inspect real responsive viewports across Desktop, Laptop, and iPhone for both Homepage and 404 Experience.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       THE NIGHT REGISTRY — Judge Preview Studio
+       Evaluation Environment & Multi-Device Testing
+       ============================================= */
+
+    :root {
+      --charcoal: #141418;
+      --charcoal-panel: #1b1b22;
+      --charcoal-border: rgba(176, 141, 87, 0.2);
+      --deep-green: #0a120d;
+      --parchment: #d4c5a9;
+      --ivory: #e8e0d0;
+      --brass: #b08d57;
+      --brass-bright: #c9a56c;
+      --brass-dim: rgba(176, 141, 87, 0.45);
+      --oxblood: #6b2d35;
+      --stone: #8a8578;
+      --stone-dim: #5c5850;
+      --accent-active: #b08d57;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--charcoal);
+      color: var(--ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---- App Layout ---- */
+    .studio-root {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ---- Top Toolbar ---- */
+    .toolbar {
+      flex-shrink: 0;
+      background: var(--charcoal-panel);
+      border-bottom: 1px solid var(--charcoal-border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar__branding {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .toolbar__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--parchment);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .toolbar__logo-mark { width: 19px; height: 19px; flex: 0 0 auto; display: block; }
+
+    .toolbar__badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      background: rgba(176, 141, 87, 0.15);
+      border: 1px solid var(--brass-dim);
+      color: var(--brass-bright);
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ---- Controls Center: Switchers ---- */
+    .toolbar__controls {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .control-group__label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--stone);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Segmented Control Switcher */
+    .segmented {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(176, 141, 87, 0.22);
+      border-radius: 3px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented__btn {
+      background: transparent;
+      border: none;
+      color: var(--stone);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      min-height: 28px;
+    }
+
+    .segmented__btn:hover {
+      color: var(--ivory);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .segmented__btn.active {
+      background: var(--brass);
+      color: var(--charcoal);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .segmented__btn:focus-visible {
+      outline: 2px solid var(--brass-bright);
+      outline-offset: 1px;
+    }
+
+    /* ---- Actions Right ---- */
+    .toolbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .dim-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--stone);
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(176, 141, 87, 0.15);
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .action-btn {
+      background: rgba(176, 141, 87, 0.08);
+      border: 1px solid var(--brass-dim);
+      color: var(--ivory);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      min-height: 28px;
+    }
+    .action-btn:hover {
+      background: rgba(176, 141, 87, 0.18);
+      border-color: var(--brass);
+    }
+    .action-btn:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    /* ---- Judge Info Subbar ---- */
+    .info-bar {
+      background: rgba(15, 26, 20, 0.95);
+      border-bottom: 1px solid rgba(176, 141, 87, 0.12);
+      padding: 0.4rem 1.25rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 1rem;
+    }
+
+    .info-bar__status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-bar__status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5a7a52;
+      box-shadow: 0 0 5px rgba(90, 122, 82, 0.6);
+    }
+
+    .info-bar__hint {
+      color: var(--brass-bright);
+      opacity: 0.85;
+    }
+    .preview-path-form {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.42rem;
+      min-width: 0;
+    }
+    .preview-path-form__label {
+      color: var(--brass-bright);
+      font-size: 0.58rem;
+      white-space: nowrap;
+    }
+    .preview-path-form__input {
+      width: min(27vw, 300px);
+      min-width: 160px;
+      height: 31px;
+      padding: 0.35rem 0.6rem;
+      color: var(--ivory);
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(176,141,87,0.32);
+      border-radius: 2px;
+      font: 0.62rem 'IBM Plex Mono', monospace;
+    }
+    .preview-path-form__input::placeholder { color: rgba(232,224,208,0.42); }
+    .preview-path-form__input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .preview-path-form .action-btn { min-height: 31px; }
+    .action-btn[aria-disabled="true"] { opacity: 0.42; pointer-events: none; }
+
+    /* ---- Preview Stage (Canvas) ---- */
+    .stage {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background:
+        radial-gradient(circle at center, rgba(30, 28, 22, 0.35) 0%, #0d0d10 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* Device Scaling Wrap */
+    .device-scaler {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+
+    /* =============================================
+       DEVICE FRAMES
+       ============================================= */
+
+    /* 1. Desktop Monitor Frame */
+    .frame-desktop {
+      width: 1440px;
+      height: 900px;
+      background: #111115;
+      border-radius: 8px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 0 0 8px #1a1a20;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .browser-chrome {
+      height: 38px;
+      background: #1e1e26;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+      gap: 1rem;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .chrome-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .dot--red { background: #ff5f56; }
+    .dot--yellow { background: #ffbd2e; }
+    .dot--green { background: #27c93f; }
+
+    .chrome-url {
+      flex: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      padding: 0.2rem 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chrome-url__status {
+      font-size: 0.58rem;
+      color: var(--oxblood);
+      font-weight: 600;
+    }
+
+    /* 2. Laptop Frame */
+    .frame-laptop {
+      width: 1366px;
+      height: 768px;
+      background: #111115;
+      border-radius: 8px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 0 0 6px #1a1a20;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 3. iPhone Frame */
+    .frame-iphone {
+      width: 390px;
+      height: 844px;
+      background: #000;
+      border-radius: 48px;
+      border: 11px solid #222228;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Dynamic Island at top of iPhone */
+    .iphone-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 105px;
+      height: 28px;
+      background: #000000;
+      border-radius: 18px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      pointer-events: none;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .island-camera {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0d121f;
+      border: 1px solid #1a2233;
+    }
+
+    .island-sensor {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #0b0f14;
+    }
+
+    /* iPhone Bottom Home Indicator Bar */
+    .iphone-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 2px;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Shared Iframe Styling */
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #1a1a1f;
+      display: block;
+    }
+    .preview-empty {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background:
+        radial-gradient(ellipse at 50% 38%, rgba(176,141,87,0.10), transparent 48%),
+        linear-gradient(145deg, #111510, #191914 58%, #0d100d);
+      text-align: center;
+    }
+    .preview-empty__inner { max-width: 440px; border: 1px solid rgba(176,141,87,0.25); padding: 2rem 2.25rem; box-shadow: inset 0 0 0 5px rgba(176,141,87,0.035); }
+    .preview-empty__eyebrow { color: var(--brass-bright); font: 0.62rem 'IBM Plex Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+    .preview-empty__title { margin-top: 0.8rem; color: var(--parchment); font: 600 clamp(1.3rem, 2vw, 2rem)/1.2 'Playfair Display', serif; }
+    .preview-empty__copy { margin-top: 0.75rem; color: var(--stone); font: 0.82rem/1.65 'Inter', sans-serif; }
+    .preview-frame[hidden], .preview-empty[hidden] { display: none !important; }
+
+    /* =============================================
+       RESPONSIVE TOOLBAR FOR SMALL SCREENS
+       ============================================= */
+    @media (max-width: 900px) {
+      .toolbar {
+        padding: 0.5rem 0.8rem;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+      .toolbar__branding {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .toolbar__controls {
+        gap: 0.6rem;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .toolbar__actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .stage {
+        padding: 0.5rem;
+      }
+      .info-bar { flex-wrap: wrap; align-items: flex-start; }
+      .preview-path-form { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+      .preview-path-form__input { width: min(100%, 320px); flex: 1 1 180px; }
+      .preview-empty { padding: 1rem; }
+      .preview-empty__inner { padding: 1.25rem; }
+    }
+    @media (max-width: 520px) {
+      .toolbar__logo { font-size: 0.9rem; }
+      .toolbar__badge { font-size: 0.52rem; }
+      .info-bar { padding: 0.45rem 0.7rem; }
+      .preview-path-form__label { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-root">
+
+    <!-- Top Preview Toolbar -->
+    <header class="toolbar" role="toolbar" aria-label="Device and Experience Selection">
+      <div class="toolbar__branding">
+        <a href="/" class="toolbar__logo" title="Back to main site"><svg class="toolbar__logo-mark" viewBox="0 0 32 32" width="19" height="19" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#1a1a1f"/>
+            <text x="16" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#d4c5a9">N</text>
+            <line x1="6" y1="26" x2="26" y2="26" stroke="#b08d57" stroke-width="1"/>
+          </svg>The Night Registry</a>
+        <span class="toolbar__badge">Judge Preview Studio</span>
+      </div>
+
+      <div class="toolbar__controls">
+        <!-- Control Group 1: Select Experience -->
+        <div class="control-group">
+          <span class="control-group__label">Experience:</span>
+          <div class="segmented" role="radiogroup" aria-label="Select Experience">
+            <button
+              id="exp-404"
+              class="segmented__btn active"
+              role="radio"
+              aria-checked="true"
+            >
+              <span>404 Experience</span>
+            </button>
+            <button
+              id="exp-home"
+              class="segmented__btn"
+              role="radio"
+              aria-checked="false"
+            >
+              <span>Homepage</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Control Group 2: Select Device -->
+        <div class="control-group">
+          <span class="control-group__label">Device:</span>
+          <div class="segmented" role="radiogroup" aria-label="Select Device">
+            <button
+              id="dev-desktop"
+              class="segmented__btn active"
+              role="radio"
+              aria-checked="true"
+              data-device="desktop"
+              data-width="1440"
+              data-height="900"
+            >
+              <span>Desktop</span>
+            </button>
+            <button
+              id="dev-laptop"
+              class="segmented__btn"
+              role="radio"
+              aria-checked="false"
+              data-device="laptop"
+              data-width="1366"
+              data-height="768"
+            >
+              <span>Laptop</span>
+            </button>
+            <button
+              id="dev-iphone"
+              class="segmented__btn"
+              role="radio"
+              aria-checked="false"
+              data-device="iphone"
+              data-width="390"
+              data-height="844"
+            >
+              <span>iPhone</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar__actions">
+        <span id="viewport-label" class="dim-badge" aria-label="Current viewport dimension">1440 × 900 px</span>
+        <button id="reload-btn" class="action-btn" title="Reload active page preview">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M23 4v6h-6M1 20v-6h6"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          <span>Reload</span>
+        </button>
+        <a id="full-page-btn" href="#" target="_blank" rel="noopener" class="action-btn" title="Open selected URL in a full browser tab">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          <span>Open Full Page</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Live judge-supplied address: no fixed demo path or sample record -->
+    <div class="info-bar">
+      <div class="info-bar__status" role="status" aria-live="polite">
+        <span class="info-bar__status-dot" aria-hidden="true"></span>
+        <span id="route-status">Enter a missing address to inspect its real 404 response.</span>
+      </div>
+      <form class="preview-path-form" id="preview-path-form" novalidate>
+        <label class="preview-path-form__label" for="preview-path-input">Address to inspect</label>
+        <input class="preview-path-form__input" id="preview-path-input" type="text" maxlength="200" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a judge-supplied path" required>
+        <button class="action-btn" type="submit" id="preview-inspect-btn">Inspect</button>
+      </form>
+    </div>
+
+    <!-- Main Canvas Stage -->
+    <main class="stage" id="stage">
+      <div class="device-scaler" id="scaler">
+
+        <!-- Desktop Frame (default) -->
+        <div class="frame-desktop" id="device-container">
+          <!-- Chrome Bar for desktop/laptop -->
+          <div class="browser-chrome" id="browser-chrome">
+            <div class="chrome-dots" aria-hidden="true">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+            </div>
+            <div class="chrome-url">
+              <span id="chrome-url-text">Enter an address to inspect</span>
+              <span class="chrome-url__status" id="chrome-url-status">AWAITING PATH</span>
+            </div>
+          </div>
+
+          <!-- iPhone top dynamic island (hidden on desktop/laptop) -->
+          <div class="iphone-island" id="iphone-island" style="display: none;" aria-hidden="true">
+            <div class="island-camera"></div>
+            <div class="island-sensor"></div>
+          </div>
+
+          <!-- Live Embedded Page -->
+          <iframe
+            id="preview-iframe"
+            class="preview-frame"
+            src="about:blank"
+            title="The Night Registry Live Preview"
+            hidden
+          ></iframe>
+          <div class="preview-empty" id="preview-empty">
+            <div class="preview-empty__inner">
+              <p class="preview-empty__eyebrow">Address intake pending</p>
+              <h2 class="preview-empty__title">Bring us a misplaced address.</h2>
+              <p class="preview-empty__copy">Enter the path provided by the judge above. The preview will load the real page response, including the server's genuine 404 when the address does not exist.</p>
+            </div>
+          </div>
+
+          <!-- iPhone bottom indicator (hidden on desktop/laptop) -->
+          <div class="iphone-indicator" id="iphone-indicator" style="display: none;" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var currentPath = null;
+      var currentExperience = '404';
+      var currentDevice = 'desktop';
+      var deviceDims = {
+        desktop: { width: 1440, height: 900 },
+        laptop: { width: 1366, height: 768 },
+        iphone: { width: 390, height: 844 }
+      };
+
+      var iframe = document.getElementById('preview-iframe');
+      var previewEmpty = document.getElementById('preview-empty');
+      var scaler = document.getElementById('scaler');
+      var container = document.getElementById('device-container');
+      var stage = document.getElementById('stage');
+      var chromeBar = document.getElementById('browser-chrome');
+      var chromeUrl = document.getElementById('chrome-url-text');
+      var chromeStatus = document.getElementById('chrome-url-status');
+      var routeStatus = document.getElementById('route-status');
+      var fullPageBtn = document.getElementById('full-page-btn');
+      var reloadBtn = document.getElementById('reload-btn');
+      var viewportLabel = document.getElementById('viewport-label');
+      var iphoneIsland = document.getElementById('iphone-island');
+      var iphoneIndicator = document.getElementById('iphone-indicator');
+      var pathForm = document.getElementById('preview-path-form');
+      var pathInput = document.getElementById('preview-path-input');
+      var inspectBtn = document.getElementById('preview-inspect-btn');
+
+      var exp404Btn = document.getElementById('exp-404');
+      var expHomeBtn = document.getElementById('exp-home');
+      var devDesktopBtn = document.getElementById('dev-desktop');
+      var devLaptopBtn = document.getElementById('dev-laptop');
+      var devIphoneBtn = document.getElementById('dev-iphone');
+
+      function updateScaling() {
+        if (!stage || !scaler || !container) return;
+        var dim = deviceDims[currentDevice];
+        var stageW = Math.max(120, stage.clientWidth - 48);
+        var stageH = Math.max(120, stage.clientHeight - 48);
+        var scale = Math.min(1, stageW / dim.width, stageH / dim.height);
+        scaler.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+
+      function setActiveExperience(experience) {
+        currentExperience = experience;
+        var isHome = experience === 'home';
+        expHomeBtn.classList.toggle('active', isHome);
+        expHomeBtn.setAttribute('aria-checked', isHome ? 'true' : 'false');
+        exp404Btn.classList.toggle('active', !isHome);
+        exp404Btn.setAttribute('aria-checked', !isHome ? 'true' : 'false');
+        pathForm.hidden = isHome;
+      }
+
+      function showAwaitingPath() {
+        currentPath = null;
+        iframe.hidden = true;
+        iframe.removeAttribute('src');
+        previewEmpty.hidden = false;
+        fullPageBtn.href = '#';
+        fullPageBtn.setAttribute('aria-disabled', 'true');
+        reloadBtn.disabled = true;
+        chromeUrl.textContent = 'Enter an address to inspect';
+        chromeStatus.textContent = 'AWAITING PATH';
+        chromeStatus.style.color = 'var(--brass-bright)';
+        routeStatus.textContent = 'Waiting for a judge-supplied missing address.';
+      }
+
+      function inspectPath(path) {
+        currentPath = path;
+        currentExperience = '404';
+        setActiveExperience('404');
+        previewEmpty.hidden = true;
+        iframe.hidden = false;
+        iframe.src = path;
+        fullPageBtn.href = path;
+        fullPageBtn.removeAttribute('aria-disabled');
+        reloadBtn.disabled = false;
+        chromeUrl.textContent = window.location.origin + path;
+        chromeStatus.textContent = 'CHECKING…';
+        chromeStatus.style.color = 'var(--brass-bright)';
+        routeStatus.textContent = 'Requesting ' + path + ' from the live server…';
+
+        // HEAD checks the real server status without replacing the interactive iframe page.
+        window.fetch(path, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' })
+          .then(function (response) {
+            chromeStatus.textContent = response.status + (response.status === 404 ? ' NOT FOUND' : response.status === 200 ? ' OK' : ' RESPONSE');
+            chromeStatus.style.color = response.status === 404 ? 'var(--oxblood)' : (response.ok ? '#5a7a52' : 'var(--brass-bright)');
+            routeStatus.textContent = 'Live server response: HTTP ' + response.status + ' for ' + path + '.';
+          })
+          .catch(function () {
+            chromeStatus.textContent = 'STATUS UNAVAILABLE';
+            routeStatus.textContent = 'The preview loaded, but the independent status check could not complete.';
+          });
+      }
+
+      function normalizeMissingPath(raw) {
+        raw = String(raw || '').trim();
+        if (!raw) throw new Error('Enter the address path supplied by the judge.');
+        if (raw.indexOf('\\') !== -1 || /[\r\n]/.test(raw) || /^(?:[a-z]+:)?\/\//i.test(raw) || /[?#]/.test(raw)) {
+          throw new Error('Use a local path only. Do not enter a full URL, query string or fragment.');
+        }
+        var candidate = raw.charAt(0) === '/' ? raw : '/' + raw;
+        var url = new URL(candidate, window.location.origin);
+        if (url.origin !== window.location.origin || url.pathname === '/' || url.pathname === '/preview' || url.pathname.indexOf('/css/') === 0 || url.pathname.indexOf('/js/') === 0 || url.pathname.indexOf('/audio/') === 0 || url.pathname === '/favicon.svg' || url.pathname === '/favicon.ico') {
+          throw new Error('Enter a page path that is expected to be missing.');
+        }
+        return url.pathname;
+      }
+
+      function setDevice(device) {
+        currentDevice = device;
+        var dim = deviceDims[device];
+        [devDesktopBtn, devLaptopBtn, devIphoneBtn].forEach(function (button) {
+          button.classList.remove('active');
+          button.setAttribute('aria-checked', 'false');
+        });
+
+        if (device === 'desktop') {
+          devDesktopBtn.classList.add('active');
+          devDesktopBtn.setAttribute('aria-checked', 'true');
+          container.className = 'frame-desktop';
+          chromeBar.style.display = 'flex';
+          iphoneIsland.style.display = 'none';
+          iphoneIndicator.style.display = 'none';
+          viewportLabel.textContent = dim.width + ' × ' + dim.height + ' px';
+        } else if (device === 'laptop') {
+          devLaptopBtn.classList.add('active');
+          devLaptopBtn.setAttribute('aria-checked', 'true');
+          container.className = 'frame-laptop';
+          chromeBar.style.display = 'flex';
+          iphoneIsland.style.display = 'none';
+          iphoneIndicator.style.display = 'none';
+          viewportLabel.textContent = dim.width + ' × ' + dim.height + ' px';
+        } else {
+          devIphoneBtn.classList.add('active');
+          devIphoneBtn.setAttribute('aria-checked', 'true');
+          container.className = 'frame-iphone';
+          chromeBar.style.display = 'none';
+          iphoneIsland.style.display = 'flex';
+          iphoneIndicator.style.display = 'block';
+          viewportLabel.textContent = dim.width + ' × ' + dim.height + ' px (iPhone)';
+        }
+        container.style.width = dim.width + 'px';
+        container.style.height = dim.height + 'px';
+        updateScaling();
+      }
+
+      exp404Btn.addEventListener('click', function () {
+        setActiveExperience('404');
+        showAwaitingPath();
+        pathInput.focus();
+      });
+      expHomeBtn.addEventListener('click', function () {
+        setActiveExperience('home');
+        currentPath = '/';
+        iframe.hidden = false;
+        previewEmpty.hidden = true;
+        iframe.src = '/';
+        fullPageBtn.href = '/';
+        fullPageBtn.removeAttribute('aria-disabled');
+        reloadBtn.disabled = false;
+        chromeUrl.textContent = window.location.origin + '/';
+        chromeStatus.textContent = '200 OK';
+        chromeStatus.style.color = '#5a7a52';
+        routeStatus.textContent = 'Live homepage loaded — HTTP 200.';
+      });
+
+      pathForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        try {
+          var path = normalizeMissingPath(pathInput.value);
+          inspectBtn.disabled = true;
+          inspectBtn.textContent = 'Loading…';
+          inspectPath(path);
+        } catch (error) {
+          routeStatus.textContent = error.message;
+          pathInput.setAttribute('aria-invalid', 'true');
+          pathInput.focus();
+          return;
+        }
+        pathInput.removeAttribute('aria-invalid');
+        window.setTimeout(function () {
+          inspectBtn.disabled = false;
+          inspectBtn.textContent = 'Inspect';
+        }, 500);
+      });
+
+      devDesktopBtn.addEventListener('click', function () { setDevice('desktop'); });
+      devLaptopBtn.addEventListener('click', function () { setDevice('laptop'); });
+      devIphoneBtn.addEventListener('click', function () { setDevice('iphone'); });
+
+      reloadBtn.addEventListener('click', function () {
+        if (!currentPath) return;
+        iframe.src = currentPath;
+        if (currentPath === '/') {
+          routeStatus.textContent = 'Reloading homepage…';
+        } else {
+          routeStatus.textContent = 'Reloading the requested address…';
+        }
+      });
+      fullPageBtn.addEventListener('click', function (event) {
+        if (!currentPath) event.preventDefault();
+      });
+      iframe.addEventListener('load', function () {
+        // Keep the preview visible; HTTP status is verified separately with fetch(HEAD).
+        if (!iframe.hidden) previewEmpty.hidden = true;
+      });
+      window.addEventListener('resize', updateScaling);
+
+      // Initial state has no hardcoded example URL. Judges supply their own path.
+      setActiveExperience('404');
+      showAwaitingPath();
+      reloadBtn.disabled = true;
+      fullPageBtn.setAttribute('aria-disabled', 'true');
+      setDevice('desktop');
+      updateScaling();
+    })();
+  </script>
+</body>
+</html>

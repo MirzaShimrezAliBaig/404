@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Night Registry — Department of Misplaced Addresses. An independent archive cataloguing digital addresses that no longer exist.">
+  <title>The Night Registry — Department of Misplaced Addresses</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       THE NIGHT REGISTRY — Homepage
+       ============================================= */
+
+    :root {
+      --charcoal: #1a1a1f;
+      --deep-green: #0f1a14;
+      --parchment: #d4c5a9;
+      --ivory: #e8e0d0;
+      --brass: #b08d57;
+      --stone: #8a8578;
+      --moss: #3a4a3a;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--charcoal);
+      color: var(--ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---- Skip Link ---- */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--brass);
+      color: var(--charcoal);
+      padding: 0.6rem 1.2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      text-decoration: none;
+      z-index: 2000;
+      border-radius: 0 0 4px 4px;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 0; outline: 2px solid var(--ivory); outline-offset: 2px; }
+
+    /* ---- Scene ---- */
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 50%, rgba(30, 28, 22, 0.0) 0%, var(--charcoal) 100%),
+        radial-gradient(ellipse 40% 40% at 50% 48%, rgba(60, 48, 28, 0.08) 0%, transparent 100%),
+        linear-gradient(170deg, #161418 0%, var(--deep-green) 45%, #12100e 100%);
+    }
+
+    .scene__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%);
+      pointer-events: none;
+    }
+
+    .scene__dust {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--parchment);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scene__dust:nth-child(1) { left: 20%; top: 25%; animation: dustA 28s linear infinite; }
+    .scene__dust:nth-child(2) { left: 60%; top: 55%; animation: dustB 34s linear infinite; animation-delay: -10s; width: 1.5px; height: 1.5px; }
+    .scene__dust:nth-child(3) { left: 80%; top: 35%; animation: dustA 26s linear infinite; animation-delay: -16s; width: 1px; height: 1px; }
+    .scene__dust:nth-child(4) { left: 40%; top: 70%; animation: dustB 30s linear infinite; animation-delay: -6s; }
+
+    @keyframes dustA {
+      0% { transform: translate(0,0); opacity: 0; }
+      12% { opacity: 0.15; }
+      50% { opacity: 0.2; }
+      88% { opacity: 0.06; }
+      100% { transform: translate(40px, -90px); opacity: 0; }
+    }
+    @keyframes dustB {
+      0% { transform: translate(0,0); opacity: 0; }
+      15% { opacity: 0.12; }
+      50% { opacity: 0.18; }
+      85% { opacity: 0.05; }
+      100% { transform: translate(-30px, -110px); opacity: 0; }
+    }
+
+    /* ---- Layout ---- */
+    .page {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    /* ---- Hero Frame ---- */
+    .frame {
+      max-width: 620px;
+      width: 100%;
+      padding: 3rem 2.8rem;
+      text-align: center;
+      position: relative;
+
+      border: 1px solid rgba(176, 141, 87, 0.25);
+      box-shadow:
+        inset 0 0 0 1px rgba(176, 141, 87, 0.06),
+        inset 0 0 0 7px rgba(26, 26, 31, 0.4),
+        inset 0 0 0 8px rgba(176, 141, 87, 0.12),
+        0 0 50px rgba(0, 0, 0, 0.35),
+        0 0 100px rgba(0, 0, 0, 0.15);
+      background:
+        linear-gradient(180deg, rgba(26, 26, 31, 0.55) 0%, rgba(15, 26, 20, 0.35) 100%);
+    }
+
+    .frame::before,
+    .frame::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(176, 141, 87, 0.3);
+      border-style: solid;
+    }
+    .frame::before {
+      top: 10px;
+      left: 10px;
+      border-width: 1px 0 0 1px;
+    }
+    .frame::after {
+      top: 10px;
+      right: 10px;
+      border-width: 1px 1px 0 0;
+    }
+
+    .frame__corners-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .frame__corners-bottom::before,
+    .frame__corners-bottom::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(176, 141, 87, 0.3);
+      border-style: solid;
+    }
+    .frame__corners-bottom::before {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 1px 1px;
+    }
+    .frame__corners-bottom::after {
+      bottom: 0;
+      right: 0;
+      border-width: 0 1px 1px 0;
+    }
+
+    /* ---- Title & Subtitle ---- */
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.12em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .title-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .title-link:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 6px;
+      border-radius: 2px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.72rem;
+    }
+    .brand-lockup__mark {
+      width: clamp(25px, 3vw, 34px);
+      height: clamp(25px, 3vw, 34px);
+      flex: 0 0 auto;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.25));
+    }
+    .brand-lockup .title { margin-bottom: 0; }
+
+    .subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(0.55rem, 1.3vw, 0.7rem);
+      color: var(--brass);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin: 1.6rem auto;
+      max-width: 240px;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brass), transparent);
+      opacity: 0.4;
+    }
+    .divider__diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--brass);
+      transform: rotate(45deg);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .description {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.84rem, 1.5vw, 0.92rem);
+      color: var(--stone);
+      max-width: 44ch;
+      margin: 0 auto 1.8rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .description em {
+      color: var(--parchment);
+      font-style: italic;
+    }
+
+    .registry-stamp {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.55rem;
+      color: var(--brass);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 2rem;
+      padding: 0.35rem 0.9rem;
+      border: 1px dashed rgba(176, 141, 87, 0.2);
+      display: inline-block;
+    }
+
+    /* ---- CTA Button ---- */
+    .cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      isolation: isolate;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--charcoal);
+      background: var(--parchment);
+      padding: 0.85rem 2rem;
+      border: 1px solid rgba(176, 141, 87, 0.5);
+      border-radius: 2px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .cta > span { position: relative; z-index: 1; }
+    .cta::after {
+      content: '';
+      position: absolute;
+      top: -35%;
+      bottom: -35%;
+      left: -55%;
+      width: 34%;
+      transform: skewX(-22deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72), rgba(255,255,255,0.18), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cta.cta--sweeping::after {
+      animation: registryLightSweep 0.46s cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
+    }
+    @keyframes registryLightSweep {
+      0% { left: -55%; opacity: 0; }
+      12% { opacity: 0.95; }
+      100% { left: 125%; opacity: 0; }
+    }
+    .cta:hover {
+      background: #c4b48e;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    .cta:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .cta:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 4px;
+    }
+
+    /* ---- Judge / visitor address intake ---- */
+    .address-intake {
+      width: min(100%, 480px);
+      margin: 1.5rem auto 0;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(176, 141, 87, 0.16);
+      text-align: left;
+    }
+    .address-intake__label {
+      display: block;
+      margin-bottom: 0.6rem;
+      color: var(--brass);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .address-intake__row {
+      display: flex;
+      align-items: stretch;
+      gap: 0.55rem;
+    }
+    .address-intake__input {
+      min-width: 0;
+      flex: 1 1 auto;
+      min-height: 48px;
+      padding: 0.72rem 0.85rem;
+      color: var(--ivory);
+      background: rgba(8, 12, 10, 0.72);
+      border: 1px solid rgba(176, 141, 87, 0.32);
+      border-radius: 2px;
+      font: 0.76rem 'IBM Plex Mono', monospace;
+      letter-spacing: 0.02em;
+    }
+    .address-intake__input::placeholder { color: rgba(232,224,208,0.42); }
+    .address-intake__input:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-color: var(--brass); }
+    .address-intake__submit { flex: 0 0 auto; padding-inline: 1.25rem; }
+    .address-intake__hint,
+    .address-intake__message {
+      min-height: 1.2rem;
+      margin: 0.52rem 0 0;
+      color: rgba(138,133,120,0.86);
+      font: 0.61rem/1.5 'IBM Plex Mono', monospace;
+      letter-spacing: 0.025em;
+      text-align: center;
+    }
+    .address-intake__message[role="alert"] { color: #d69a8d; }
+
+    /* ---- Notice Box ---- */
+    .notice {
+      max-width: 520px;
+      width: 100%;
+      margin-top: 2.5rem;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(176, 141, 87, 0.1);
+      background: rgba(26, 26, 31, 0.35);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .notice::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, var(--brass) 30%, rgba(176, 141, 87, 0.3) 70%);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+    }
+
+    .notice__title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 0.8rem;
+    }
+
+    .notice__text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      color: var(--stone);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 44ch;
+      margin: 0 auto;
+    }
+
+    .notice__sig {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--brass);
+      font-style: italic;
+      margin-top: 1rem;
+      opacity: 0.6;
+    }
+
+    /* ---- Judge Navigation Bar ---- */
+    .judge-nav {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .judge-nav__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--stone);
+      padding: 0.45rem 1rem;
+      border: 1px dashed rgba(176, 141, 87, 0.25);
+      border-radius: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .judge-nav__link:hover {
+      color: var(--parchment);
+      border-color: var(--brass);
+      background: rgba(176, 141, 87, 0.05);
+    }
+    .judge-nav__link:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    /* ---- Footer ---- */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(176, 141, 87, 0.08);
+      margin-top: auto;
+    }
+    .site-footer__text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.55rem;
+      color: var(--stone);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 680px) {
+      .frame {
+        padding: 2.2rem 1.5rem;
+      }
+      .notice {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 1.5rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .page {
+        padding: 2rem 0.8rem;
+      }
+      .frame {
+        padding: 1.8rem 1.1rem;
+      }
+      .frame::before { top: 7px; left: 7px; }
+      .frame::after { top: 7px; right: 7px; }
+      .frame__corners-bottom { bottom: 7px; left: 7px; right: 7px; }
+      .cta {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .address-intake__row { flex-direction: column; }
+      .address-intake__submit { width: 100%; }
+      .brand-lockup { gap: 0.48rem; }
+      .brand-lockup__mark { width: 24px; height: 24px; }
+    }
+
+    /* ---- Reduced Motion ---- */
+    @media (prefers-reduced-motion: reduce) {
+      .scene__dust {
+        display: none !important;
+      }
+      .cta {
+        transition: none !important;
+      }
+      .cta::after,
+      .cta.cta--sweeping::after {
+        animation: none !important;
+        display: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ---- Focus Visible ---- */
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--charcoal);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scene -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__vignette"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+  </div>
+
+  <!-- Main -->
+  <main id="main-content" class="page">
+    <div class="frame">
+      <div class="frame__corners-bottom" aria-hidden="true"></div>
+
+      <a href="/" class="title-link" aria-label="The Night Registry — Home">
+        <span class="brand-lockup">
+          <svg class="brand-lockup__mark" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#1a1a1f"/>
+            <text x="16" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#d4c5a9">N</text>
+            <line x1="6" y1="26" x2="26" y2="26" stroke="#b08d57" stroke-width="1"/>
+          </svg>
+          <h1 class="title">The Night Registry</h1>
+        </span>
+      </a>
+
+      <p class="subtitle">Department of Misplaced Addresses</p>
+
+      <div class="divider" aria-hidden="true">
+        <span class="divider__diamond"></span>
+      </div>
+
+      <p class="description">
+        An independent archive operating after dark. We open a file for every digital address that leads nowhere — a quiet record that <em>something was once expected here</em>.
+      </p>
+
+      <div class="registry-stamp" aria-label="Registry intake division">
+        Intake Division — Registry 404
+      </div>
+
+      <br>
+
+      <a href="#address-intake" class="cta" id="enter-archive-cta"><span>Enter the Archive</span></a>
+
+      <form class="address-intake" id="address-intake" novalidate>
+        <label class="address-intake__label" for="address-path">Or Inspect a Misplaced Address</label>
+        <div class="address-intake__row">
+          <input
+            class="address-intake__input"
+            id="address-path"
+            name="address"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="200"
+            placeholder="Enter the path to inspect"
+            aria-describedby="address-intake-hint address-intake-message"
+            required
+          >
+          <button class="cta address-intake__submit" id="inspect-address" type="submit"><span>Inspect</span></button>
+        </div>
+        <p class="address-intake__hint" id="address-intake-hint">Enter the address path supplied by the judge. No sample record is preloaded.</p>
+        <p class="address-intake__message" id="address-intake-message" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Brief notice -->
+    <div class="notice" aria-label="About the registry">
+      <h2 class="notice__title">Notice to Visitors</h2>
+      <p class="notice__text">
+        Every missing address deserves a record. When you visit a page that doesn't exist, the Registry opens a case file and stamps it for your inspection. Try any URL — the experience is always waiting.
+      </p>
+      <p class="notice__sig">— The Registrar</p>
+    </div>
+
+    <!-- Judge Navigation Link (Unobtrusive) -->
+    <nav class="judge-nav" aria-label="Evaluation Tools">
+      <a href="/preview" class="judge-nav__link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span>View Device Previews</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">The Night Registry — 404 Hackathon Entry — All missing addresses are fictitious</p>
+  </footer>
+
+  <script src="/js/audio-controller.js?v=20261130-default-on"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.NightAudio) window.NightAudio.init();
+
+      var enterButton = document.getElementById('enter-archive-cta');
+      var form = document.getElementById('address-intake');
+      var input = document.getElementById('address-path');
+      var submitButton = document.getElementById('inspect-address');
+      var message = document.getElementById('address-intake-message');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function sweep(button) {
+        if (!button) return;
+        button.classList.remove('cta--sweeping');
+        void button.offsetWidth;
+        button.classList.add('cta--sweeping');
+        window.setTimeout(function () { button.classList.remove('cta--sweeping'); }, 520);
+        if (window.NightAudio) window.NightAudio.playSweep();
+      }
+
+      if (enterButton && form) {
+        enterButton.addEventListener('click', function (event) {
+          event.preventDefault();
+          sweep(enterButton);
+          form.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+          window.setTimeout(function () { if (input) input.focus({ preventScroll: true }); }, reducedMotion ? 0 : 280);
+        });
+      }
+
+      if (form && input) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var raw = input.value.trim();
+          message.textContent = '';
+          message.removeAttribute('role');
+
+          if (!raw) {
+            message.textContent = 'Enter the address path you want to inspect.';
+            message.setAttribute('role', 'alert');
+            input.focus();
+            return;
+          }
+          if (raw.indexOf('\\') !== -1 || /[\r\n]/.test(raw) || /^(?:[a-z]+:)?\/\//i.test(raw) || /[?#]/.test(raw)) {
+            message.textContent = 'Use a local path only, beginning with / . Do not enter a full URL or query string.';
+            message.setAttribute('role', 'alert');
+            input.focus();
+            return;
+          }
+
+          var localPath = raw.charAt(0) === '/' ? raw : '/' + raw;
+          var target;
+          try { target = new URL(localPath, window.location.origin); }
+          catch (error) {
+            message.textContent = 'That address could not be read. Check the path and try again.';
+            message.setAttribute('role', 'alert');
+            input.focus();
+            return;
+          }
+          if (target.origin !== window.location.origin || target.pathname === '/' || target.pathname === '/preview' || target.pathname.indexOf('/css/') === 0 || target.pathname.indexOf('/js/') === 0 || target.pathname.indexOf('/audio/') === 0 || target.pathname === '/favicon.svg' || target.pathname === '/favicon.ico') {
+            message.textContent = 'Please enter a page path that is expected to be missing.';
+            message.setAttribute('role', 'alert');
+            input.focus();
+            return;
+          }
+
+          sweep(submitButton);
+          submitButton.disabled = true;
+          submitButton.querySelector('span').textContent = 'Opening…';
+          window.setTimeout(function () {
+            window.location.assign(target.pathname);
+          }, reducedMotion ? 90 : 360);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Address Not Found | The Night Registry</title>
+  <meta name="description" content="The address you requested does not exist in our records. The Department of Misplaced Addresses has opened a file.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       THE NIGHT REGISTRY — 404 Experience
+       Department of Misplaced Addresses
+       ============================================= */
+
+    :root {
+      --charcoal: #1a1a1f;
+      --deep-green: #0f1a14;
+      --parchment: #d4c5a9;
+      --parchment-light: #ddd2b8;
+      --ivory: #e8e0d0;
+      --brass: #b08d57;
+      --brass-dim: rgba(176, 141, 87, 0.4);
+      --oxblood: #6b2d35;
+      --oxblood-dim: rgba(107, 45, 53, 0.65);
+      --moss: #3a4a3a;
+      --stone: #8a8578;
+      --shadow: rgba(0, 0, 0, 0.6);
+      --paper-base: #d0c19e;
+      --paper-mid: #c8b896;
+      --paper-edge: #bfad88;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--charcoal);
+      color: var(--ivory);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ---- Skip Link ---- */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--brass);
+      color: var(--charcoal);
+      padding: 0.6rem 1.2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      text-decoration: none;
+      z-index: 2000;
+      border-radius: 0 0 4px 4px;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 0;
+      outline: 2px solid var(--ivory);
+      outline-offset: 2px;
+    }
+
+    /* ---- Scene: atmospheric dark archive desk ---- */
+    .scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 55%, rgba(30, 28, 22, 0.0) 0%, var(--charcoal) 100%),
+        radial-gradient(ellipse 50% 45% at 50% 50%, rgba(60, 48, 28, 0.12) 0%, transparent 100%),
+        linear-gradient(170deg, #161418 0%, var(--deep-green) 40%, #12100e 100%);
+    }
+
+    .scene__light {
+      position: absolute;
+      top: 32%;
+      left: 50%;
+      width: 720px;
+      height: 520px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center,
+        rgba(176, 141, 87, 0.08) 0%,
+        rgba(176, 141, 87, 0.03) 35%,
+        transparent 70%
+      );
+      pointer-events: none;
+      animation: lightBreath 10s ease-in-out infinite;
+    }
+
+    @keyframes lightBreath {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    .scene__vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.58) 100%);
+      pointer-events: none;
+    }
+
+    .scene__dust {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--parchment);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scene__dust:nth-child(1) { left: 18%; top: 30%; animation: dustA 26s linear infinite; }
+    .scene__dust:nth-child(2) { left: 55%; top: 65%; animation: dustB 32s linear infinite; animation-delay: -8s; width: 1.5px; height: 1.5px; }
+    .scene__dust:nth-child(3) { left: 72%; top: 20%; animation: dustA 30s linear infinite; animation-delay: -14s; width: 1px; height: 1px; }
+    .scene__dust:nth-child(4) { left: 35%; top: 75%; animation: dustB 28s linear infinite; animation-delay: -4s; }
+    .scene__dust:nth-child(5) { left: 85%; top: 45%; animation: dustA 35s linear infinite; animation-delay: -20s; width: 1.5px; height: 1.5px; }
+
+    @keyframes dustA {
+      0% { transform: translate(0,0); opacity: 0; }
+      12% { opacity: 0.18; }
+      50% { opacity: 0.22; }
+      88% { opacity: 0.08; }
+      100% { transform: translate(50px, -100px); opacity: 0; }
+    }
+    @keyframes dustB {
+      0% { transform: translate(0,0); opacity: 0; }
+      15% { opacity: 0.14; }
+      50% { opacity: 0.2; }
+      85% { opacity: 0.06; }
+      100% { transform: translate(-40px, -120px); opacity: 0; }
+    }
+
+    .scene__shadow {
+      position: absolute;
+      top: 0;
+      left: -50%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.07), transparent);
+      transform: skewX(-15deg);
+      pointer-events: none;
+      animation: shadowPass 24s ease-in-out infinite;
+      animation-delay: 5s;
+      opacity: 0;
+    }
+
+    @keyframes shadowPass {
+      0% { left: -50%; opacity: 0; }
+      5% { opacity: 1; }
+      50% { left: 120%; opacity: 1; }
+      55% { opacity: 0; }
+      100% { left: 120%; opacity: 0; }
+    }
+
+    /* ---- Top Bar ---- */
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 1.5rem;
+      background: rgba(10, 10, 14, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(176, 141, 87, 0.12);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stone);
+      gap: 0.75rem;
+    }
+
+    .top-bar__left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .top-bar__logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--parchment);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .top-bar__logo-mark {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+    }
+    .top-bar__logo:hover { color: var(--brass); }
+    .top-bar__logo:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .top-bar__dept {
+      color: var(--stone);
+      font-size: 0.6rem;
+    }
+
+    .top-bar__right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .top-bar__status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5a7a52;
+      box-shadow: 0 0 5px rgba(90, 122, 82, 0.6);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* ---- Sound Toggle Button ---- */
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(176, 141, 87, 0.08);
+      border: 1px solid rgba(176, 141, 87, 0.28);
+      color: var(--ivory);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 2px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      min-height: 28px;
+    }
+    .sound-toggle:hover {
+      background: rgba(176, 141, 87, 0.16);
+      border-color: var(--brass);
+    }
+    .sound-toggle:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+    .sound-toggle--active {
+      background: rgba(176, 141, 87, 0.22);
+      border-color: var(--brass);
+      color: var(--parchment);
+    }
+    .sound-toggle__icon {
+      flex-shrink: 0;
+    }
+
+    /* ---- Page Layout ---- */
+    .page {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: calc(100vh - 42px);
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    /* ---- Error Notice ---- */
+    .error-notice {
+      width: min(100%, 760px);
+      text-align: center;
+      margin: 0 auto 1.35rem;
+      padding: 0 0.5rem;
+    }
+
+    .error-notice__code {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.05rem, 4.1vw, 2.85rem);
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.105em;
+      line-height: 1.08;
+      margin-bottom: 0.42rem;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.22);
+    }
+
+    .error-notice__text {
+      max-width: 62ch;
+      margin: 0 auto;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.92rem, 1.35vw, 1rem);
+      color: var(--stone);
+      line-height: 1.65;
+      font-weight: 300;
+      overflow-wrap: break-word;
+    }
+
+    /* ---- Return Home (prominent primary action) ---- */
+    .return-home-wrap {
+      margin-bottom: 2rem;
+    }
+
+    .return-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--charcoal);
+      background: var(--parchment);
+      padding: 0.85rem 2.4rem;
+      border: 1px solid rgba(176, 141, 87, 0.5);
+      border-radius: 2px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .return-home:hover {
+      background: var(--ivory);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    }
+    .return-home:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .return-home:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 4px;
+    }
+    .return-home__arrow {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    /* ---- The Card Wrapper & Archival Card ---- */
+    .card-wrapper {
+      width: 100%;
+      max-width: 580px;
+      perspective: 1200px;
+      margin-bottom: 2.2rem;
+    }
+
+    .card__tab {
+      display: inline-block;
+      background: var(--paper-edge);
+      color: #4a4238;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.35rem 1.4rem 0.28rem;
+      border-radius: 3px 3px 0 0;
+      margin-left: 1.8rem;
+      position: relative;
+      top: 1px;
+    }
+
+    .card {
+      position: relative;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.007) 2px, rgba(0,0,0,0.007) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(0,0,0,0.004) 3px, rgba(0,0,0,0.004) 6px),
+        linear-gradient(175deg, #d8c9ad 0%, var(--paper-base) 40%, var(--paper-mid) 100%);
+      color: var(--charcoal);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      padding-bottom: clamp(1.2rem, 3vw, 2rem);
+      transform: rotate(-0.4deg);
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.1),
+        0 4px 10px rgba(0,0,0,0.12),
+        0 10px 28px rgba(0,0,0,0.18),
+        3px 3px 0 #c0b08e,
+        4px 4px 0 #baa984,
+        5px 5px 0 #b5a37e,
+        6px 6px 2px rgba(0,0,0,0.22);
+      transition: box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Coffee ring stain */
+    .card::before {
+      content: '';
+      position: absolute;
+      bottom: 35px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center,
+        transparent 38%,
+        rgba(120, 80, 40, 0.035) 42%,
+        rgba(120, 80, 40, 0.06) 50%,
+        rgba(120, 80, 40, 0.035) 55%,
+        transparent 60%
+      );
+      pointer-events: none;
+    }
+
+    /* Fold crease */
+    .card::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      top: 48%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 5%, rgba(0,0,0,0.035) 20%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.035) 80%, transparent 95%);
+      pointer-events: none;
+    }
+
+    /* Registry watermark */
+    .card__watermark {
+      position: absolute;
+      top: 15px;
+      left: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--oxblood);
+      opacity: 0.08;
+      transform: rotate(-12deg);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* 404 corner stamp */
+    .card__four-oh-four {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: var(--oxblood);
+      border: 1.5px solid var(--oxblood);
+      padding: 0.15rem 0.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transform: rotate(2.5deg);
+      opacity: 0.7;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ---- Card Metadata ---- */
+    .card__meta {
+      margin-top: 2.2rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(0.68rem, 1.5vw, 0.78rem);
+    }
+
+    .meta-label {
+      color: #5a5347;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-right: 0.5rem;
+    }
+
+    .meta-value {
+      color: var(--charcoal);
+      flex: 1;
+      border-bottom: 1px dotted rgba(0,0,0,0.18);
+      padding-bottom: 2px;
+      padding-left: 0.25rem;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      min-width: 0;
+      line-height: 1.45;
+    }
+
+    .meta-value--status {
+      color: var(--oxblood);
+      font-weight: 600;
+    }
+
+    /* ---- Subject Address ---- */
+    .card__subject {
+      margin: 1.2rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .subject-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #5a5347;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .subject-field {
+      background: rgba(0,0,0,0.055);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 2px;
+      padding: 0.7rem 0.9rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(0.82rem, 1.8vw, 0.95rem);
+      color: var(--charcoal);
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.06);
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    .subject-note {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: #6b6358;
+      margin-top: 0.4rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ---- THE READ ME STAMP (Signature Interaction) ---- */
+    .stamp-zone {
+      margin: 1.6rem 0 0.8rem;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stamp {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(1.35) rotate(-7deg) translateY(-20px);
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .stamp.stamp--visible {
+      opacity: 1;
+      transform: scale(1) rotate(-3deg) translateY(0);
+    }
+
+    .stamp.stamp--no-motion {
+      opacity: 1 !important;
+      transform: scale(1) rotate(-3deg) translateY(0) !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .stamp__face {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(140px, 28vw, 175px);
+      height: clamp(54px, 10vw, 66px);
+      border: 3px solid var(--oxblood);
+      border-radius: 3px;
+      background: rgba(107, 45, 53, 0.06);
+      position: relative;
+      box-shadow:
+        inset 0 0 0 1px rgba(107, 45, 53, 0.18),
+        0 1px 3px rgba(0,0,0,0.08);
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .stamp__text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-weight: 700;
+      color: var(--oxblood);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .stamp__face::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 8px;
+      width: 32px;
+      height: 6px;
+      background: rgba(107, 45, 53, 0.05);
+      border-radius: 50%;
+      transform: rotate(5deg);
+      pointer-events: none;
+    }
+
+    .stamp:hover .stamp__face,
+    .stamp:focus-visible .stamp__face {
+      border-color: #832b35;
+      background: rgba(107, 45, 53, 0.12);
+      box-shadow:
+        inset 0 0 0 1px rgba(107, 45, 53, 0.25),
+        0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .stamp:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 6px;
+      border-radius: 2px;
+    }
+
+    .stamp__hint {
+      display: block;
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      color: #7a6e60;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .stamp__hint--visible {
+      opacity: 0.75;
+    }
+
+    /* ---- Hidden Note (unfolded on stamp click) ---- */
+    .sealed-note {
+      position: relative;
+      z-index: 2;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin: 0;
+      transition: max-height 0.45s cubic-bezier(0.2, 0.8, 0.3, 1), opacity 0.35s ease 0.08s, margin 0.35s ease;
+    }
+
+    .sealed-note.sealed-note--open {
+      max-height: 340px;
+      opacity: 1;
+      margin: 1.2rem 0 0.6rem;
+    }
+
+    .sealed-note__inner {
+      border-left: 3px solid rgba(107, 45, 53, 0.3);
+      background: rgba(200, 185, 150, 0.35);
+      padding: 1.1rem 1.25rem;
+      border-radius: 2px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .sealed-note__text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.08rem, 2.2vw, 1.28rem);
+      color: #2a2a2f;
+      line-height: 1.65;
+    }
+
+    .sealed-note__sig {
+      display: block;
+      margin-top: 0.65rem;
+      font-family: 'Caveat', cursive;
+      font-size: 0.98rem;
+      color: #5a5347;
+    }
+
+    .sealed-note__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .sealed-note__close {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #5a5347;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.18);
+      padding: 0.35rem 0.8rem;
+      border-radius: 2px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      min-height: 32px;
+    }
+    .sealed-note__close:hover {
+      background: rgba(0,0,0,0.08);
+      border-color: rgba(0,0,0,0.3);
+    }
+    .sealed-note__close:focus-visible {
+      outline: 2px solid var(--oxblood);
+      outline-offset: 3px;
+    }
+
+    /* ---- Card Footer ---- */
+    .card__footer {
+      margin-top: 1.2rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card__seal {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.55rem;
+      color: #6b6358;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card__page {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.5rem;
+      color: #8a8578;
+      letter-spacing: 0.06em;
+    }
+
+    .card__annotation {
+      position: absolute;
+      bottom: clamp(55px, 10vw, 75px);
+      right: clamp(60px, 12vw, 95px);
+      font-family: 'Caveat', cursive;
+      font-size: 0.8rem;
+      color: rgba(42, 42, 47, 0.3);
+      transform: rotate(-8deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ---- Site Footer ---- */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid rgba(176, 141, 87, 0.08);
+      margin-top: auto;
+    }
+
+    .site-footer__text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.55rem;
+      color: var(--stone);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+       ============================================ */
+    @media (max-width: 680px) {
+      .top-bar {
+        padding: 0.5rem 0.8rem;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.4rem;
+      }
+      .top-bar__left {
+        gap: 0.5rem;
+      }
+      .top-bar__dept {
+        display: none;
+      }
+      .card {
+        padding: 1.2rem 1rem;
+      }
+      .card__watermark {
+        font-size: 1.5rem;
+        top: 10px;
+      }
+      .card__four-oh-four {
+        font-size: 0.48rem;
+        top: 10px;
+        right: 8px;
+        padding: 0.1rem 0.35rem;
+      }
+      .meta-row {
+        flex-direction: column;
+        gap: 0.08rem;
+        margin-bottom: 0.4rem;
+      }
+      .meta-value {
+        border-bottom: none;
+        padding-left: 0;
+      }
+      .card__footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+      }
+      .card__annotation {
+        display: none;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .page {
+        padding: 1.4rem 0.75rem 2rem;
+      }
+      .card__tab {
+        margin-left: 0.8rem;
+        font-size: 0.55rem;
+        padding: 0.3rem 0.9rem 0.22rem;
+      }
+      .return-home {
+        padding: 0.75rem 1.8rem;
+        font-size: 0.74rem;
+      }
+      .error-notice__code {
+        font-size: 1.72rem;
+        letter-spacing: 0.075em;
+      }
+      .error-notice__text {
+        font-size: 0.88rem;
+      }
+    }
+
+    /* Compact-height laptop viewports: keep the 404 hierarchy clear without crowding. */
+    @media (min-width: 681px) and (max-height: 820px) {
+      .page { padding: 1.15rem 1.25rem 1.45rem; }
+      .error-notice { margin-bottom: 0.9rem; }
+      .error-notice__code { font-size: clamp(2.15rem, 3.4vw, 2.55rem); }
+      .return-home-wrap { margin-bottom: 1.15rem; }
+      .card-wrapper { max-width: 600px; margin-bottom: 1.1rem; }
+      .card { padding-top: 1.45rem; padding-bottom: 1.25rem; }
+      .card__meta { margin-top: 1.55rem; margin-bottom: 0.85rem; }
+      .card__subject { margin: 0.9rem 0; }
+      .stamp-zone { margin: 1rem 0 0.45rem; }
+      .card__footer { margin-top: 0.9rem; }
+    }
+
+    /* ============================================
+       REDUCED MOTION PREFERENCES
+       ============================================ */
+    @media (prefers-reduced-motion: reduce) {
+      .scene__dust,
+      .scene__shadow {
+        display: none !important;
+      }
+      .scene__light {
+        animation: none !important;
+      }
+      .status-dot {
+        animation: none !important;
+        opacity: 1;
+      }
+      .stamp {
+        opacity: 1 !important;
+        transform: scale(1) rotate(-3deg) translateY(0) !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      .stamp__hint {
+        opacity: 0.75 !important;
+        transition: none !important;
+      }
+      .sealed-note {
+        transition: none !important;
+      }
+      .return-home {
+        transition: none !important;
+      }
+      .card.card--nudge {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ============================================
+       STAMP ANIMATION KEYFRAMES
+       ============================================ */
+    @keyframes stampSequence {
+      0% {
+        opacity: 0;
+        transform: scale(1.4) rotate(-8deg) translateY(-22px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(0.96) rotate(-2.4deg) translateY(2px);
+      }
+      70% {
+        transform: scale(1.025) rotate(-3.4deg) translateY(-1.5px);
+      }
+      85% {
+        transform: scale(0.995) rotate(-2.9deg) translateY(0.5px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-3deg) translateY(0);
+      }
+    }
+
+    .stamp.stamp--animating {
+      animation: stampSequence 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes paperNudge {
+      0% { transform: rotate(-0.4deg); }
+      35% { transform: rotate(-0.2deg) translateY(1px); }
+      100% { transform: rotate(-0.4deg); }
+    }
+
+    .card.card--nudge {
+      animation: paperNudge 0.32s ease-out;
+    }
+
+    /* Focus visible standard */
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+    :focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    ::selection {
+      background: var(--brass);
+      color: var(--charcoal);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Atmospheric Background Scene -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__light"></div>
+    <div class="scene__vignette"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__dust"></div>
+    <div class="scene__shadow"></div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar__left">
+      <a href="/" class="top-bar__logo" aria-label="The Night Registry — Return to homepage">
+        <svg class="top-bar__logo-mark" viewBox="0 0 32 32" width="19" height="19" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#1a1a1f"/>
+            <text x="16" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="bold" fill="#d4c5a9">N</text>
+            <line x1="6" y1="26" x2="26" y2="26" stroke="#b08d57" stroke-width="1"/>
+          </svg>
+        <span>The Night Registry</span>
+      </a>
+      <span class="top-bar__dept">Dept. of Misplaced Addresses</span>
+    </div>
+    <div class="top-bar__right">
+      <button
+        id="sound-toggle"
+        class="sound-toggle"
+        aria-pressed="true"
+        aria-label="Sound effects: On. Click to turn audio off."
+      >
+        <svg class="sound-toggle__icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        </svg>
+        <span class="sound-toggle__label">Sound: ON</span>
+      </button>
+      <span class="top-bar__status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>File Open</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="page">
+
+    <!-- Clear, honest 404 notice — always visible -->
+    <div class="error-notice">
+      <p class="error-notice__code">Error 404</p>
+      <p class="error-notice__text">The address you entered could not be found. A missing-address file has been opened in its absence.</p>
+    </div>
+
+    <!-- RETURN HOME — Mandatory prominent escape route -->
+    <div class="return-home-wrap">
+      <a href="/" class="return-home">
+        <span class="return-home__arrow" aria-hidden="true">←</span>
+        Return Home
+      </a>
+    </div>
+
+    <!-- Archival Card Object -->
+    <section class="card-wrapper" aria-label="Missing address case file">
+      <div class="card__tab" aria-hidden="true">Case File</div>
+      <div class="card" id="archival-card">
+        <!-- Watermark -->
+        <div class="card__watermark" aria-hidden="true">Night<br>Registry</div>
+
+        <!-- 404 corner label -->
+        <div class="card__four-oh-four" aria-hidden="true">404</div>
+
+        <!-- Metadata -->
+        <div class="card__meta">
+          <div class="meta-row">
+            <span class="meta-label">File No:</span>
+            <span class="meta-value" id="file-number">NR-0000</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Opened:</span>
+            <span class="meta-value" id="file-date"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Status:</span>
+            <span class="meta-value meta-value--status">Missing — Unresolved</span>
+          </div>
+        </div>
+
+        <!-- Subject address: shows actual requested pathname -->
+        <div class="card__subject">
+          <div class="subject-label">Subject Address</div>
+          <div class="subject-field" id="missing-path">{{MISSING_PATH}}</div>
+          <p class="subject-note">This address was requested but does not exist in any known registry.</p>
+        </div>
+
+        <!-- THE READ ME STAMP -->
+        <div class="stamp-zone">
+          <div
+            class="stamp"
+            id="read-me-stamp"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-controls="hidden-note"
+            aria-label="Read Me stamp — click or press enter to reveal the inspector's note"
+          >
+            <div class="stamp__face">
+              <span class="stamp__text">Read Me</span>
+            </div>
+          </div>
+          <span class="stamp__hint" id="stamp-hint" aria-hidden="true">Click to open</span>
+        </div>
+
+        <!-- Hidden note unfolded on stamp activation -->
+        <div class="sealed-note" id="hidden-note" aria-live="polite">
+          <div class="sealed-note__inner">
+            <p class="sealed-note__text" id="note-text">
+              This address was expected at some point, but the place it leads to was never built — or has since been quietly removed. The Registry has opened this record in its absence. No forwarding destination was left behind.
+            </p>
+            <span class="sealed-note__sig">— The Night Registrar</span>
+            <div class="sealed-note__actions">
+              <button
+                class="sealed-note__close"
+                id="close-note"
+                aria-label="Reseal record and hide note"
+              >
+                <span>⊟ Reseal Record</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Handwritten annotation -->
+        <div class="card__annotation" aria-hidden="true">checked — nothing here</div>
+
+        <!-- Document footer -->
+        <div class="card__footer">
+          <div class="card__seal">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="8" stroke="#6b6358" stroke-width="0.8" fill="none"/>
+              <circle cx="9" cy="9" r="5.5" stroke="#6b6358" stroke-width="0.4" fill="none"/>
+              <text x="9" y="10.8" text-anchor="middle" font-size="4" font-family="'IBM Plex Mono', monospace" fill="#6b6358">NR</text>
+            </svg>
+            Registry Verified
+          </div>
+          <div class="card__page">Page 1 of 1 — Do not duplicate</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <p class="site-footer__text">The Night Registry — Department of Misplaced Addresses — All files are fictitious</p>
+  </footer>
+
+  <!-- Audio Controller Script -->
+  <script src="/js/audio-controller.js?v=20261130-default-on"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Check reduced motion preference
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Deterministic hash to generate reference file number
+      function hashString(str) {
+        var hash = 0;
+        for (var i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash) + str.charCodeAt(i);
+          hash = hash & hash;
+        }
+        return Math.abs(hash);
+      }
+
+      function formatArchivalDate() {
+        var months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        var d = new Date();
+        return String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      // Initialize File Number and Date
+      var pathEl = document.getElementById('missing-path');
+      var fileNoEl = document.getElementById('file-number');
+      var fileDateEl = document.getElementById('file-date');
+
+      if (pathEl && fileNoEl) {
+        var pathText = pathEl.textContent.trim();
+        var num = hashString(pathText) % 10000;
+        fileNoEl.textContent = 'NR-' + new Date().getFullYear() + '-' + String(num).padStart(4, '0');
+      }
+
+      if (fileDateEl) {
+        fileDateEl.textContent = formatArchivalDate();
+      }
+
+      // Initialize Audio
+      var soundBtn = document.getElementById('sound-toggle');
+      if (window.NightAudio && soundBtn) {
+        window.NightAudio.init(soundBtn);
+      }
+
+      // READ ME Stamp Landing Sequence
+      var stamp = document.getElementById('read-me-stamp');
+      var card = document.getElementById('archival-card');
+      var hintEl = document.getElementById('stamp-hint');
+
+      if (stamp) {
+        if (prefersReducedMotion) {
+          stamp.classList.add('stamp--no-motion');
+          if (hintEl) hintEl.classList.add('stamp__hint--visible');
+        } else {
+          // Stamp arrives quickly enough to reward attention, while preserving a short reveal beat.
+          setTimeout(function () {
+            stamp.classList.add('stamp--animating');
+
+            // Synchronized rubber-stamp impact sound
+            if (window.NightAudio) {
+              window.NightAudio.playStamp();
+            }
+
+            // Paper response nudge
+            if (card) {
+              card.classList.add('card--nudge');
+              setTimeout(function () {
+                card.classList.remove('card--nudge');
+              }, 320);
+            }
+
+            // Show hint after stamp lands
+            setTimeout(function () {
+              if (hintEl) hintEl.classList.add('stamp__hint--visible');
+            }, 450);
+          }, 1550);
+        }
+      }
+
+      // Card Opening & Resealing Interaction
+      var note = document.getElementById('hidden-note');
+      var closeBtn = document.getElementById('close-note');
+
+      function openNote() {
+        if (!note || !stamp) return;
+        note.classList.add('sealed-note--open');
+        stamp.setAttribute('aria-expanded', 'true');
+        if (hintEl) hintEl.classList.remove('stamp__hint--visible');
+        if (window.NightAudio) {
+          window.NightAudio.playOpen();
+        }
+      }
+
+      function closeNote() {
+        if (!note || !stamp) return;
+        note.classList.remove('sealed-note--open');
+        stamp.setAttribute('aria-expanded', 'false');
+        if (hintEl) hintEl.classList.add('stamp__hint--visible');
+        if (window.NightAudio) {
+          window.NightAudio.playClose();
+        }
+        stamp.focus();
+      }
+
+      if (stamp) {
+        stamp.addEventListener('click', function () {
+          var isOpen = stamp.getAttribute('aria-expanded') === 'true';
+          if (isOpen) {
+            closeNote();
+          } else {
+            openNote();
+          }
+        });
+        stamp.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            var isOpen = stamp.getAttribute('aria-expanded') === 'true';
+            if (isOpen) {
+              closeNote();
+            } else {
+              openNote();
+            }
+          }
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeNote);
+      }
+
+      // Subtle desktop ambient parallax
+      if (!prefersReducedMotion && window.innerWidth > 768) {
+        var cardWrapper = document.querySelector('.card-wrapper');
+        if (cardWrapper) {
+          document.addEventListener('mousemove', function (e) {
+            var mx = (e.clientX - window.innerWidth / 2) * 0.003;
+            var my = (e.clientY - window.innerHeight / 2) * 0.003;
+            cardWrapper.style.transform = 'translate(' + mx + 'px, ' + my + 'px)';
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
